@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word – vocabulary widget and word of the day</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/styles.css">
+<style>html { min-height: 100% }</style>
+<script>
+// На GitHub Pages нет сервера, поэтому язык страницы выбираем здесь — по тем же правилам, что в Caddyfile.
+// Адрес с метками рекламы (utm_*) передаём дальше, replace — чтобы кнопка «назад» не возвращала сюда.
+(function () {
+  var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+  var page = /^(ru|uk|be|kk)$/.test(l) ? 'es' : /^(es|fr|it|de|ko|pt|ja|ar|tr)$/.test(l) ? l + '-en' : 'en-es';
+  location.replace('/' + page + '.html' + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<main class="page">
+<h1>Word</h1>
+<p><a href="/en-es.html">English</a> · <a href="/es.html">Русский</a> · <a href="/es-en.html">Español</a> · <a href="/fr-en.html">Français</a> · <a href="/it-en.html">Italiano</a> · <a href="/de-en.html">Deutsch</a> · <a href="/pt-en.html">Português</a> · <a href="/tr-en.html">Türkçe</a> · <a href="/ko-en.html">한국어</a> · <a href="/ja-en.html">日本語</a> · <a href="/ar-en.html">العربية</a></p>
+</main>
+</body>
+</html>

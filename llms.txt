@@ -1,0 +1,30 @@
+# Word
+
+> Word ("Word of the Day – Vocab Widget") is an iPhone and Android app that puts a new word in the language you are learning on a widget: the iPhone Lock Screen and Home Screen, and the Android home screen (and the lock screen on Pixel phones with Android 16 and later). Every word comes with a translation into your language, a definition and three example sentences. No lessons to schedule.
+
+- Free: one word a day.
+- Premium: up to 10 words a day, phrases and idioms, a sentence of the day with its own widget, a dictionary of saved words, and practice that brings saved words back after 3, 7 and 30 days.
+- 12 languages (Portuguese in European and Brazilian variants), up to 3,000 words and 1,500 phrases each, at three levels: beginner, intermediate, advanced.
+- Works offline, no account, no ads.
+- iPhone (iOS 17.5 or later): https://apps.apple.com/app/id6760948982
+- Android (8.0 or later): https://play.google.com/store/apps/details?id=com.nastyam05.wrdapp
+
+## Word lists (pages in English)
+
+- [Spanish words](https://wordwidgetapp.com/en-es.html): 2,964 words and 1,467 phrases with English translations
+- [French words](https://wordwidgetapp.com/en-fr.html): 2,986 words and 1,498 phrases with English translations
+- [German words](https://wordwidgetapp.com/en-de.html): 2,795 words and 1,428 phrases with English translations
+- [Italian words](https://wordwidgetapp.com/en-it.html): 2,872 words and 1,486 phrases with English translations
+- [Japanese words](https://wordwidgetapp.com/en-ja.html): 2,992 words and 1,500 phrases with English translations
+- [Korean words](https://wordwidgetapp.com/en-ko.html): 3,000 words and 1,463 phrases with English translations
+- [Chinese words](https://wordwidgetapp.com/en-zh.html): 2,983 words and 1,472 phrases with English translations
+- [Brazilian Portuguese words](https://wordwidgetapp.com/en-pt_br.html): 2,986 words and 1,429 phrases with English translations
+- [European Portuguese words](https://wordwidgetapp.com/en-pt_pt.html): 2,977 words and 1,362 phrases with English translations
+- [Arabic words](https://wordwidgetapp.com/en-ar.html): 2,765 words and 1,499 phrases with English translations
+- [Turkish words](https://wordwidgetapp.com/en-tr.html): 2,966 words and 1,450 phrases with English translations
+- [Russian words](https://wordwidgetapp.com/en-ru.html): 2,990 words and 1,496 phrases with English translations
+
+## Other languages
+
+- The same word lists exist for speakers of Russian, Turkish, Spanish, French, Italian, German, Korean, Portuguese, Japanese and Arabic. Addresses: /<page language>-<target>.html, for example /de-en.html (English words for German speakers); Russian pages have no prefix, for example /es.html. Each page links its other language versions with hreflang.
+- [Support and FAQ](https://wordwidgetapp.com/support.html)

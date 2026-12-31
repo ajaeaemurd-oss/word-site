@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Support: widget, subscription and FAQ</title>
+<meta name="description" content="Word support: how to add the widget to your iPhone Lock Screen or Android home screen, change your language, and restore or cancel your subscription. Support email: wrdwidget@gmail.com.">
+<meta name="apple-itunes-app" content="app-id=6760948982">
+<link rel="canonical" href="https://wordwidgetapp.com/support.html">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Word">
+<meta property="og:url" content="https://wordwidgetapp.com/support.html">
+<meta property="og:title" content="Word Support: widget, subscription and FAQ">
+<meta property="og:image" content="https://wordwidgetapp.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+
+/* Раскладка по макету Figma «Hero — Desktop 1441»: шапка и первый экран 1120px, остальные секции 1125px,
+   между секциями 40px. Макет в Figma увеличен в 1.3436 раза, все числа здесь пересчитаны в исходные 1445px.
+   Ниже 1160px декоративные абсолютные позиции перестают помещаться, и блоки встают в столбик. */
+:root {
+  --page: #FFFFFF; --panel: #EDEDED; --card: #FFFFFF; --ink: #111111;
+  --ink-80: rgba(17,17,17,.8); --ink-50: rgba(17,17,17,.5); --muted: #575757; --dim: #919191;
+  --field: rgba(237,237,237,.5); --on-dark: #FFFFFF; --on-dark-80: rgba(255,255,255,.8);
+  --on-dark-lead: #CDCDCD; --on-dark-dim: #9E9E9E; --pill-grey: #5A5A5A; --island: #EDEDED; --focus: #111111;
+  /* Поля страницы: полосы серого и тёмного фона выходят за них до краёв окна */
+  --pad-l: max(16px, env(safe-area-inset-left, 0px)); --pad-r: max(16px, env(safe-area-inset-right, 0px));
+  /* Georgia — шрифт приложения. На Android её нет, а системный serif там (Noto Serif) умеет кириллицу */
+  /* Иероглифов в Georgia нет. Приложение берёт их из системного шрифта (на iPhone — PingFang), страница — так же:
+     пиньинь остаётся в Georgia, иероглифы — в системном шрифте, а не в случайном serif браузера */
+  --display: Georgia, "Noto Serif", "Times New Roman", serif;
+  /* Для слов изучаемого языка шрифты этого языка идут раньше шрифтов языка страницы: в Noto Serif KR есть кана и
+     кандзи, и японские слова на корейской странице набрались бы корейскими начертаниями. Поменять порядок в --display
+     нельзя: в Hiragino Sans есть хангыль, и корейские заголовки ушли бы в японский рубленый шрифт */
+  --display-hl: Georgia, "Noto Serif", "Times New Roman", serif;
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r: 12px;
+  /* Шкала текста. Georgia: 88 — заголовки секций, 42 — кнопки-пилюли, 40 — подзаголовки карточек,
+     28 — заголовки плиток и вопросов, 22 — слова изучаемого языка. SF Pro: 18 — основной текст, 14 — подписи, 12 — счётчики.
+     Межстрочные — как в макете Figma; дробные числа там от увеличения макета в 1.3436 раза */
+  --t-h1: 400 88px/68.47px var(--display); --t-btn: 400 42px/34px var(--display); --t-h3: 400 40px/34.24px var(--display);
+  --t-h4: 400 28px/34.24px var(--display); --t-word: 400 22px/24px var(--display);
+  --t-body: 400 18px/21.58px var(--text); --t-small: 400 14px/17px var(--text); --t-micro: 400 12px/1 var(--text);
+  /* Шапка прилипает к верху: от этих чисел считаются липкое фото и отступ якорей */
+  --top-gap: 12px; --top-h: 74px;
+  /* Макет нарисован только в светлой теме, поэтому страница держит один вид в любой теме системы */
+  color-scheme: light;
+}
+body { margin: 0; background: var(--page); color: var(--ink); font: var(--t-body); letter-spacing: -.01em; -webkit-text-size-adjust: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[id] { scroll-margin-top: calc(var(--top-gap) + var(--top-h) + 16px); }
+/* Блок «скачать» получает фокус после прокрутки к нему; рамка вокруг всего блока не нужна */
+.get:focus { outline: none; }
+
+/* clip, а не hidden: hidden сделал бы .page контейнером прокрутки, и шапка перестала бы прилипать.
+   Обрезать нужно звезду практики, которая по макету выходит за левый край карточки */
+.page { display: grid; gap: 40px; padding: 40px var(--pad-r) 0 var(--pad-l); overflow-x: clip; }
+.page > *, .page-main > * { width: 100%; max-width: 1125px; margin-inline: auto; box-sizing: border-box; min-width: 0; }
+.page > .top, .page-main > .hero { max-width: 1120px; }
+/* Полосы фона на всю ширину окна, содержимое внутри — те же 1125px */
+.page > .band, .page-main > .band { width: auto; max-width: none; margin-inline: calc(-1 * var(--pad-l)) calc(-1 * var(--pad-r)); padding: 80px var(--pad-r) 80px var(--pad-l); display: flex; flex-direction: column; gap: 80px; }
+.band > * { width: 100%; max-width: 1125px; margin-inline: auto; box-sizing: border-box; min-width: 0; }
+
+/* Шапка */
+.top { position: sticky; top: var(--top-gap); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: var(--r); background: var(--panel); }
+.logo { display: block; width: 50px; height: 50px; flex: none; }
+.logo img { display: block; width: 50px; height: 50px; }
+.top-actions { display: flex; gap: 4px; align-items: center; }
+/* Язык страницы. Языков будет много, поэтому кнопка раскрывает список, а не переключает между двумя.
+   Пункт ведёт на ту же тему на другом языке, а если её там ещё нет — на главную страницу этого языка */
+.lang-menu { position: relative; }
+.lang-menu > summary { list-style: none; cursor: pointer; transition: background-color .15s; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary:hover, .lang-menu[open] > summary { background: #F7F7F7; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; max-height: 60vh; overflow-y: auto; box-sizing: border-box;
+  margin: 0; padding: 6px; list-style: none; border-radius: var(--r); background: var(--card); box-shadow: 0 12px 32px rgba(17,17,17,.14); }
+.lang-list a, .lang-list span { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 8px;
+  font: var(--t-body); letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.lang-list a:hover { background: #F7F7F7; }
+.lang-list [aria-current]::after { content: "✓"; }
+/* Справа отступ больше на один межбуквенный интервал: браузер вычитает его и после последней буквы, а Figma нет,
+   и без этой поправки кнопки выходят на 3px уже макетных 74 и 164 */
+.pill { display: inline-flex; align-items: flex-start; justify-content: center; padding: 4px calc(16px + .07em) 12px 16px; border-radius: 8px; font: var(--t-btn); letter-spacing: -.07em; text-decoration: none; white-space: nowrap; }
+.pill-light { background: var(--card); color: var(--ink); }
+.pill-dark { background: var(--ink); color: var(--on-dark); }
+/* Кнопка «скачать» в первом экране есть только в мобильном макете */
+.hero-cta { display: none; }
+
+/* Первый экран */
+.hero { position: relative; }
+.hero-card { position: relative; isolation: isolate; background: var(--ink); color: var(--on-dark); border-radius: var(--r); overflow: hidden; padding: 40px; min-height: 372.75px; box-sizing: border-box; }
+/* Царапины те же, что в «что внутри» и в подвале, но отражены: одинаковый рисунок рядом бросался бы в глаза */
+.hero-card > .scratch { position: absolute; z-index: -1; left: -11px; top: -217px; width: 1142px; height: 808px; max-width: none; transform: scaleX(-1); pointer-events: none; }
+.intro { position: relative; z-index: 1; width: 490px; max-width: 100%; display: flex; flex-direction: column; gap: 40px; }
+/* --fit < 1 у языков с длинным названием (португальские): иначе слово вылезает из колонки под стикер */
+h1 { font: var(--t-h1); font-size: calc(88px * var(--fit, 1)); line-height: calc(68.47px * var(--fit, 1)); letter-spacing: -.05em; margin: -19px 0 0; max-width: 583px; }
+.lead { font: var(--t-body); letter-spacing: -.01em; margin: 0; color: var(--on-dark-lead); }
+.stage { position: absolute; inset: 0; pointer-events: none; }
+/* Стрелка: центр и матрица узла из Figma — поворот 49.17° с отражением */
+.arrow { position: absolute; z-index: 1; left: 588.58px; top: 107.98px; width: 200.58px; height: 88.95px; transform: rotate(49.17deg) scaleY(-1); }
+.arrow img { display: block; width: 100%; height: 100%; }
+
+/* Телефон. В макете две версии первого экрана: рабочий стол с большим виджетом и экран блокировки.
+   Здесь это один телефон: оба экрана стоят рядом в ленте, и лента ездит туда-сюда, как свайп пальцем.
+   Обои и строка состояния стоят на месте, как в iOS. Обои — рендер слоя неба из макета, экраны поверх — живой HTML.
+   Снизу телефон обрезан краем карточки, как в макете */
+/* Радиус угла экрана — как у экрана в рамке iPhone Air: иначе углы экрана выглядывали бы из-под рамки */
+.phone { position: absolute; left: 788.34px; top: 40.03px; width: 258.2px; height: 332.68px; border-radius: 37.87px 37.87px 0 0; overflow: hidden; background: var(--ink); }
+/* Рамка — мокап iPhone Air из макета (кадр 7221:51717): металл, чёрный ободок и боковые кнопки, экран в ней прозрачный.
+   Лежит поверх живого экрана и не мешает анимации. Обрезана симметрично вокруг экрана, поэтому центруется вместе
+   с телефоном; ниже края карточки её не видно, там на мокапе рука */
+.bezel { position: absolute; left: calc(788.34px - 12.32px); top: calc(40.03px - 10.22px); width: 282.55px; height: 370.92px; max-width: none; pointer-events: none; }
+.phone .wall { position: absolute; left: 0; top: 0; width: 258.2px; height: auto; max-width: none; }
+/* Лента: слева рабочий стол, справа экран блокировки. Двигается transform, а не прозрачностью:
+   прозрачность отрезала бы размытие подложки виджетов от обоев */
+.screens { position: absolute; inset: 0; transform: translateX(-100%); }
+.pg { position: absolute; top: 0; width: 100%; height: 100%; }
+.pg-home { left: 0; }
+.pg-lock { left: 100%; }
+.status { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 33.76px; }
+.status .t { position: absolute; left: 17.88px; top: 12.58px; width: 35.76px; text-align: center; font: 600 10.6px/13.91px var(--text); letter-spacing: -.02em; color: var(--island); }
+.status .island { position: absolute; left: 50%; top: 20.78px; width: 72.31px; height: 15.5px; transform: translate(-50%, -50%); border-radius: 10.33px; background: #171818; }
+.status .icons { position: absolute; left: 189.4px; top: 15.06px; width: 51.25px; height: auto; max-width: none; }
+
+/* Экран блокировки */
+.clock { position: absolute; left: 0; right: 0; top: 69.61px; display: flex; flex-direction: column; align-items: center; color: var(--on-dark); font-weight: 600; white-space: nowrap; }
+.clock .d { font-size: 17.19px; line-height: 20.84px; }
+.clock .h { font-size: 66.12px; line-height: 66.12px; }
+/* Подложка виджета в макете — два белых слоя 15 % и 19 %, вместе это 31 % */
+.widget { position: absolute; left: 50%; top: 169.71px; transform: translateX(-50%); min-width: 132.31px; max-width: 200px; min-height: 59.54px; box-sizing: border-box; padding: 7.06px 8.27px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3.53px; border-radius: 9.1px; border: .41px solid rgba(255,255,255,.26); border-top: 0; background: rgba(255,255,255,.31); -webkit-backdrop-filter: blur(27.83px); backdrop-filter: blur(27.83px); text-align: center; }
+.widget .w1 { font: 400 15.71px/14.06px var(--display); letter-spacing: -.03em; color: var(--on-dark); white-space: nowrap; }
+.widget .w2 { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.47px; line-height: 9.92px; letter-spacing: -.02em; color: var(--on-dark-80); }
+
+/* Рабочий стол: большой виджет и верх системных виджетов батареи и часов */
+.hw { position: absolute; left: 14.09px; top: 53.71px; width: 229.23px; height: 240.56px; box-sizing: border-box; padding: 12.6px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 12.6px; background: var(--card); color: #32334F; overflow: hidden; }
+.hw-top { display: flex; flex-direction: column; gap: 15.11px; }
+.hw-row { display: flex; align-items: flex-start; gap: 12.6px; }
+.hw-word { flex: 1 1 auto; min-width: 0; font: 400 16.87px/13.85px var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hw-badge { flex: none; display: flex; align-items: center; padding: 3.8px 6.3px; border-radius: 99px; background: #32334F; opacity: .9; }
+.hw-badge img { display: block; width: 13.5px; height: 9px; }
+.hw-tr { margin: 0; font-size: 11.87px; line-height: 1.193; letter-spacing: -.02em; }
+.hw-tr i, .hw-ex { color: rgba(50,51,79,.6); }
+.hw-ex { margin: 0; padding: 0 0 0 17.81px; display: flex; flex-direction: column; gap: 3.78px; font-size: 11.87px; line-height: 1.193; letter-spacing: -.02em; font-style: italic; }
+.sysw { position: absolute; left: 14.09px; top: 303.48px; display: flex; gap: 9.21px; }
+/* В макете подложки и значки смешиваются с обоями режимами luminosity и screen; для белого цвета оба режима
+   дают то же, что обычное наложение, поэтому здесь его и оставили */
+.sw { position: relative; width: 107.36px; height: 107.36px; border-radius: 18.35px; background: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.1)); overflow: hidden; }
+.ring { position: absolute; left: 8.15px; top: 8.15px; width: 42.13px; height: 42.13px; }
+.ring img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ring .dot { left: 18.3px; top: -2px; width: 8.43px; height: 8.26px; }
+.ring .dev { left: 9.52px; top: 9.52px; width: 23.1px; height: 23.1px; }
+.dial { position: absolute; inset: 7.47px; border-radius: 50%; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(16.99px); backdrop-filter: blur(16.99px); overflow: hidden; }
+.dial img { position: absolute; left: 50%; top: 2.8px; width: 86.36px; height: 86.68px; transform: translateX(-50%); }
+
+/* Цикл 7 секунд: экран блокировки, свайп вправо к виджетам, пауза, свайп обратно. Кривая — как у листания в iOS */
+@media (prefers-reduced-motion: no-preference) {
+  .screens { animation: swipe 7s infinite; }
+  .phone.off .screens { animation-play-state: paused; }
+}
+@keyframes swipe {
+  0%, 30% { transform: translateX(-100%); animation-timing-function: cubic-bezier(.3, .1, .1, 1); }
+  40%, 80% { transform: translateX(0); animation-timing-function: cubic-bezier(.3, .1, .1, 1); }
+  90%, 100% { transform: translateX(-100%); }
+}
+
+/* Стикер: в макете два слоя одной таблетки — светлая подложка с размытием и металл поверх с прозрачностью 52 %.
+   Центры и повороты — из Figma */
+.sticker { position: absolute; z-index: 2; left: 472.03px; top: -42.59px; width: 289.43px; height: 168.95px; margin: 0; pointer-events: none; }
+.metal-pill { position: absolute; left: 13.46px; top: 31.97px; width: 271.84px; height: 121.34px; transform: rotate(-14.32deg); }
+.metal-pill::before { content: ""; position: absolute; inset: 0; border-radius: 60.67px; background: var(--panel); filter: blur(.76px); }
+.metal-pill .metal { opacity: .52; }
+.sticker-text { position: absolute; left: 23.84px; top: 62.02px; width: 250.58px; height: 64.69px; transform: rotate(-14.98deg); font: 590 16.33px/1.1926 var(--text); letter-spacing: -.05em; color: var(--ink); text-align: center; }
+.metal { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.metal-fallback { display: none; }
+.no-metal .metal { display: none; }
+.no-metal .metal-fallback { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Скачивание */
+.get { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 80px 32px; }
+.get h2 { flex: 0 1 583px; margin: 0; text-align: center; font: var(--t-h1); letter-spacing: -.05em; }
+.store { display: flex; flex-direction: column; width: 170px; flex: none; text-decoration: none; border-radius: 25px; }
+.qr { display: block; width: 170px; height: 170px; padding: 13px; box-sizing: border-box; }
+.qr img { display: block; width: 144px; height: 144px; }
+/* Значки магазинов — официальные, без перерисовки, как требуют Apple и Google. Высота 40px — меньше Apple на экране
+   не разрешает; ширина своя у каждого языка: турецкий значок App Store длиннее */
+.badge { display: flex; align-items: center; justify-content: center; height: 70px; padding: 15px 0; box-sizing: border-box; border-radius: 25px; }
+.badge img { display: block; width: auto; height: 40px; }
+.store:hover .badge { background: var(--panel); }
+
+/* База слов. Колонка справа не ниже фото: кнопка «ещё» растягивается и добирает высоту, как в макете,
+   а когда список раскрыт, фото прилипает под шапкой */
+.base { display: flex; gap: 12px; align-items: flex-start; }
+.photo { flex: 0 0 558px; min-width: 0; align-self: stretch; }
+/* Фото с телефоном: на экране живой главный экран приложения. Всё, что было на экране фото, кроме строки состояния,
+   стёрто; поверх — HTML-слой 390 × 844 pt (кадр экрана из макета), натянутый на экран перспективной матрицей.
+   Сцена 558 × 697.5 масштабируется под рамку, как object-fit: cover, — это делает скрипт */
+.ph-box { position: sticky; top: calc(var(--top-gap) + var(--top-h) + 12px); height: 697.5px; overflow: hidden; border-radius: var(--r); --py: .5; }
+.ph-stage { position: absolute; left: 50%; top: 0; width: 558px; height: 697.5px; margin-left: -279px; transform-origin: 0 0; }
+.ph-stage > img { display: block; width: 558px; height: 697.5px; }
+.ph-screen { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; transform: matrix3d(0.513133, 0.009029, 0, 0.00007116, 0.042221, 0.489437, 0, -0.00004515, 0, 0, 1, 0, 144.6810, 101.2380, 0, 1); color: var(--ink); }
+/* Размеры — из кадра «word» в Figma: шапка с вкладками на 71 pt, слово на 250 pt, кнопка у нижнего края */
+.app-top { position: absolute; left: 20px; top: 71px; width: 350px; display: flex; justify-content: space-between; align-items: center; }
+.app-tabs, .app-icons { display: flex; }
+.app-tabs img { display: block; height: 27px; margin-right: -1px; }
+.app-icons { gap: 10px; }
+.app-icons img { display: block; width: 27px; height: 27px; }
+/* Слова сменяются свайпом: лента из текущей и следующей страницы, после сдвига страницы меняются местами */
+.app-pages { position: absolute; left: 0; top: 122px; width: 390px; height: 620px; overflow: hidden; }
+.app-track { position: absolute; inset: 0; }
+.app-page { position: absolute; left: 0; top: 0; width: 390px; height: 100%; box-sizing: border-box; padding: 128px 20px 0; }
+.app-page.next { left: 390px; }
+.app-word { display: flex; align-items: flex-start; gap: 4px; }
+.app-word .snd { flex: none; padding: 15px 10px 5px; }
+.app-word .snd img { display: block; width: 20px; height: 20px; }
+.app-word p { flex: 1 1 auto; min-width: 0; margin: 0; font: 400 48px/39px var(--display); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.app-tr { margin: 17px 0 0; padding-left: 44px; font-size: 16px; line-height: 1.193; letter-spacing: -.02em; color: var(--ink-80); }
+.app-tr i, .app-ex { color: var(--ink-50); }
+.app-ex { margin: 60px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.193; letter-spacing: -.02em; font-style: italic; }
+.app-ex b { font-weight: 590; }
+.app-btn { position: absolute; left: 20px; top: 752.5px; width: 350px; box-sizing: border-box; padding: 15px; border-radius: 12px; background: var(--card); color: var(--ink); text-align: center; font-size: 18px; line-height: 1.193; letter-spacing: -.02em; text-decoration: none; }
+.base-col { flex: 1 1 0; min-width: 0; min-height: 697.5px; display: flex; flex-direction: column; gap: 4px; }
+.base-box { background: var(--panel); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.base-head { background: var(--card); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 40px; }
+.base-titles { display: flex; flex-direction: column; gap: 12px; }
+.base-titles h2 { margin: 0; font: var(--t-h3); letter-spacing: -.05em; }
+.base-titles p { margin: 0; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); text-wrap: pretty; }
+.search-row { display: flex; gap: 4px; }
+.search { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 52px; padding: 6px 12px; box-sizing: border-box; border-radius: var(--r); background: var(--field); }
+.search > img { flex: none; width: 24px; height: 24px; }
+.search input { flex: 1 1 auto; min-width: 0; height: 40px; border: 0; padding: 0; background: transparent; color: var(--ink); font: var(--t-body); letter-spacing: -.01em; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input:focus { outline: none; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.search input::-webkit-search-cancel-button { display: none; }
+.go { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: var(--r); background: var(--field); cursor: pointer; }
+.go img { display: block; width: 18px; height: 18px; }
+.go[aria-expanded="true"] img { transform: rotate(45deg); }
+/* Точка на «+», когда панель закрыта, а фильтр включён: иначе непонятно, почему слов меньше */
+.go.on::after { content: ""; position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+
+/* Фильтры базы открываются кнопкой «+». Пилюли — как переключатель word / sentence / practice в приложении */
+.search-wrap { display: flex; flex-direction: column; gap: 20px; }
+.filters { display: grid; gap: 16px; }
+.filters[hidden] { display: none; }
+.f-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.f-label { width: 100%; margin-bottom: 2px; font: var(--t-small); letter-spacing: -.02em; color: var(--muted); }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px 7px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: var(--t-word); line-height: 1; letter-spacing: -.05em; cursor: pointer; }
+.chip small { font: var(--t-micro); letter-spacing: 0; opacity: .55; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-dark); }
+.chip:disabled { opacity: .3; cursor: default; }
+.f-reset { justify-self: start; padding: 0; border: 0; background: none; color: var(--muted); font: var(--t-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.f-reset[hidden] { display: none; }
+
+.words { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.w { background: var(--card); border-radius: var(--r); }
+.w summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 15px 20px; border-radius: var(--r); }
+.w summary::-webkit-details-marker { display: none; }
+.wd { font: var(--t-word); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.sub { font: var(--t-small); letter-spacing: -.02em; color: var(--ink-80); }
+.sub i { color: var(--ink-50); }
+.info { padding: 2px 20px 18px; display: grid; gap: 12px; font: var(--t-small); line-height: 1.35; }
+.info-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--ink-50); }
+.def { margin: 0; color: var(--ink-80); }
+.exs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.exs li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-style: italic; color: var(--ink-80); }
+.say { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: var(--panel); color: var(--ink); font: var(--t-small); font-style: normal; cursor: pointer; }
+/* Иконка одной маской на всю страницу, а кнопки озвучки появляются, только когда карточку раскрыли:
+   в разметке 4500 карточек они удвоили бы вес HTML */
+.say .ic { width: 16px; height: 16px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='black'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='black'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / contain no-repeat; }
+.say.icon { width: 32px; padding: 0; justify-content: center; }
+.say.on { background: var(--ink); color: var(--on-dark); }
+.no-tts .say { display: none; }
+.empty { margin: 0; padding: 20px; background: var(--card); border-radius: var(--r); color: var(--muted); }
+.more { flex: 1 0 auto; min-height: 39px; display: flex; align-items: center; justify-content: center; padding: 12px; border: 0; border-radius: var(--r); background: var(--panel); cursor: pointer; }
+.more[hidden] { display: none; }
+.more img { width: 15px; height: 34px; transform: rotate(90deg); }
+
+/* Практика. Фон карточки (клетка и лучи) — рендер из Figma: шумовые эффекты макета SVG-фильтрами
+   в браузере выглядят иначе, чем в Figma */
+.practice { position: relative; padding-block: 40px; }
+.pr-card { position: relative; height: 431px; box-sizing: border-box; border-radius: 13.4px; background: var(--ink) url(img/practice-bg.webp) right top / 1125px 431px no-repeat; color: var(--on-dark); overflow: hidden; }
+.pr-text { position: relative; height: 100%; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; }
+/* Текст не заходит под телефон: он начинается в 670px от края карточки */
+.pr-titles { display: flex; flex-direction: column; gap: 20px; max-width: 590px; }
+.pr-text h2 { margin: 0; font: var(--t-h1); letter-spacing: -.05em; }
+.pr-text p { margin: 0; font: var(--t-body); letter-spacing: -.01em; color: var(--on-dark-lead); }
+.pr-phone { position: absolute; right: 51px; top: 44.5px; width: 404px; height: auto; }
+.pr-phone img { display: block; width: 100%; height: auto; }
+/* Та же рамка iPhone Air, что на первом экране, вырезанная под этот экран (401px внутри серой обводки скриншота).
+   Чёрный ободок закрывает обводку; отступы в процентах — на телефоне скриншот сжимается, и рамка вместе с ним */
+.pr-phone .pr-bezel { position: absolute; left: -4.366%; top: -3.718%; width: 108.617%; height: auto; max-width: none; pointer-events: none; }
+/* Текст масштабируется вместе с картинкой: размеры — в пикселях картинки 808 × 773, как в макете */
+.pr-phone-text { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pr-streak { font: 400 57.5px Georgia, "Noto Serif", serif; letter-spacing: -.07em; fill: #FFFFFF; }
+.pr-month { font: 400 33px var(--text); letter-spacing: .02em; fill: #999999; }
+/* Металлическая звезда: центр в 521.2 / 423.7 от угла карточки, на её нижнем крае, поворот 58.97° — по матрице узла в Figma.
+   Свисает с карточки на 66px, это меньше отступа до следующего блока */
+/* Тень отделяет хром от фона: звезда лежит наполовину на тёмной карточке, наполовину на белом, и без тени
+   светлая нижняя часть сливается с белым. Фильтр рисуется до поворота, поэтому сдвиг тени повёрнут назад на 58.97° —
+   на экране тень падает строго вниз на 12px */
+.pr-star { position: absolute; z-index: 2; left: 432.16px; top: 374.67px; width: 178.07px; height: 178.07px; transform: rotate(58.97deg); pointer-events: none;
+  filter: drop-shadow(10.28px 6.19px 14px rgba(17,17,17,.28)); }
+
+/* Заголовок секции: слева Georgia 88, справа подпись, прижатая к низу заголовка */
+.sec { display: flex; flex-direction: column; gap: 40px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
+/* Ширина как у h1: длинное название языка («бразильский португальский») переносится по словам,
+   а не забирает всю строку и не сталкивает подводку вниз */
+.sec-head h2 { margin: 0; max-width: 583px; font: var(--t-h1); letter-spacing: -.05em; }
+.sec-head p { margin: 0; max-width: 460px; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); text-align: right; }
+.sec-head p b { font-weight: 590; color: #121212; }
+
+/* По уровням. После практики в макете отступ 100px: 40 у секции практики, 40 сетки страницы и ещё 20 */
+#levels { margin-top: 20px; }
+.lv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 12px; padding: 12px; border-radius: var(--r); background: var(--panel); }
+.lv { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--card); color: inherit; text-decoration: none; }
+.lv-titles { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lv-top h3 { margin: 0; font: var(--t-h3); letter-spacing: -.05em; }
+.lv-top p { margin: 0; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); }
+.lv-top img { flex: none; display: block; width: 11px; height: 25px; }
+.lv-top:hover, .lv-words a:hover { background: #F7F7F7; }
+.lv-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lv-words a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: var(--r); background: var(--card); text-decoration: none; }
+.lv-words b { font: var(--t-word); letter-spacing: -.05em; overflow-wrap: anywhere; }
+/* Чтение в скобках («政府（せいふ）», «句子 (jùzi)») набрано стилем подписи — правило .lv-words span ниже, —
+   чтобы иероглифы оставались главными, и одним куском: если не влезает, целиком уходит на вторую строку */
+.lv-words .rd { white-space: nowrap; }
+/* Арабский: буквы соединены, и разрядка рвёт связки — трекинг ноль. Направление строки берётся из самого текста:
+   слово и примеры читаются справа налево, номера примеров и выравнивание остаются как у русской страницы */
+/* Курсива у арабских шрифтов нет, браузер просто наклонил бы буквы — примеры у арабского прямые */
+[lang="ar"], [lang="ar"] * { letter-spacing: 0 !important; font-style: normal; }
+/* «start» у арабской строки — правый край, и слово уехало бы вправо. В приложении с русским интерфейсом оно слева.
+   (match-parent тут не помогает: Chrome всё равно считает его от направления самой строки.) Виджет — по центру, как был */
+[lang="ar"]:not(html), [lang="ar"]:not(html) > li { unicode-bidi: plaintext; text-align: left; }
+.widget [lang="ar"] { text-align: center; }
+.lv-words span { font: var(--t-small); letter-spacing: -.02em; color: var(--ink-80); }
+
+/* Серая полоса: как это работает, что внутри, вопросы. После уровней в макете 80px, сетка страницы даёт 40 */
+.band-grey { margin-top: 40px; background: var(--panel); }
+.how { display: flex; flex-direction: column; gap: 40px; }
+.how h2 { margin: 0; text-align: center; font: var(--t-h1); letter-spacing: -.05em; }
+.how-body { display: flex; flex-direction: column; gap: 12px; }
+.steps { list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.steps li { display: flex; flex-direction: column; gap: 40px; padding: 20px; border-radius: var(--r); background: var(--card); }
+.steps .n { font: var(--t-h1); letter-spacing: -.05em; color: var(--dim); }
+.steps .txt { display: flex; flex-direction: column; gap: 20px; }
+.steps h3 { margin: 0; font: var(--t-h3); letter-spacing: -.05em; }
+/* Текст шага прижат к низу поля в 5 строк, как в макете: карточки разной длины текста стоят вровень */
+.steps p { margin: 0; min-height: 107.92px; display: flex; align-items: flex-end; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); }
+.how-note { margin: 0; text-align: center; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); }
+
+/* Что внутри. Текстура царапин в макете шире карточки и выходит за неё сверху и снизу; плитки размывают её под собой */
+.feat { position: relative; display: flex; flex-direction: column; gap: 60px; padding: 40px; border-radius: 13.4px; background: var(--ink); color: var(--on-dark); }
+.feat > .scratch { position: absolute; left: -17px; top: -127px; width: 1142px; height: 808px; max-width: none; pointer-events: none; }
+.feat > :not(.scratch) { position: relative; }
+.feat .sec-head p { max-width: 332px; color: var(--on-dark-dim); }
+.feat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.feat-grid li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 148.99px; box-sizing: border-box; padding: 20px; border-radius: var(--r); background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(12.1px); backdrop-filter: blur(12.1px); }
+.feat-grid li:nth-child(-n+3) { min-height: 192.57px; }
+.feat-grid h3 { margin: 0; font: var(--t-h4); letter-spacing: -.07em; }
+.feat-grid p { margin: 0; font: var(--t-body); letter-spacing: -.01em; color: var(--dim); }
+/* Белая звезда — знак премиума вместо плашки. Центр в 47.5px от правого края плитки и 7px от верха */
+.prem { position: absolute; right: 25.95px; top: -14.49px; width: 43.05px; height: 43.05px; transform: rotate(58.97deg); }
+.prem img { display: block; width: 100%; height: 100%; }
+
+.faq-list { display: flex; flex-direction: column; gap: 4px; }
+.faq-list details { border-radius: var(--r); background: var(--card); }
+.faq-list summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 17px 20px 20px; border-radius: var(--r); font: var(--t-h4); letter-spacing: -.07em; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; flex: none; width: 24px; height: 24px; background: url(img/plus.svg) center / 18px 18px no-repeat; }
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list summary:hover { background: rgba(17,17,17,.03); }
+.faq-a { padding: 0 20px 20px; font: var(--t-body); letter-spacing: -.01em; color: var(--muted); }
+.faq-a p { margin: 0; max-width: 780px; }
+
+/* Тёмный подвал: другие языки, хромовый логотип, магазины, документы. Царапины лежат поверх всего, как в макете */
+/* Царапины подвала — картинка 1059px высотой; когда подвал ниже её (мало строк языков, узкий экран), она вылезала
+   за его край, и под подвалом оставалась белая полоса. Поэтому обрезаем по краю подвала */
+.page > .band-dark { position: relative; isolation: isolate; overflow: clip; margin-top: -40px; padding-bottom: 60px; gap: 60px; background: var(--ink); color: var(--on-dark); }
+.band-dark > .scratch { position: absolute; z-index: -1; left: calc(50% - 733.5px); top: -16.24px; width: 1501px; height: 1059px; max-width: none; pointer-events: none; }
+.langs { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+.langs h2 { margin: 0; text-align: center; font: var(--t-h1); letter-spacing: -.05em; }
+.langs-body { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.langs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.pill-grey { background: var(--pill-grey); color: var(--ink); }
+/* Языки, у которых уже есть своя страница, — ссылки; остальные пилюли пока просто подписи */
+a.pill-grey { transition: background-color .15s; }
+a.pill-grey:hover { background: #7A7A7A; }
+.band-dark :focus-visible { outline-color: var(--on-dark); }
+/* Текстура лежит под содержимым блока (z-index −1 внутри isolation) и приглушена, чтобы не спорить с текстом */
+.scratch { opacity: .6; }
+.langs-body p { margin: 0; text-align: center; font: var(--t-body); letter-spacing: -.01em; color: var(--on-dark-dim); }
+.fin { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+/* Знак «w»: пропорции 704×469 */
+.chrome { position: relative; width: 420px; max-width: 100%; aspect-ratio: 704 / 469; }
+.chrome .metal-fallback { width: 100%; height: 100%; }
+.fstores { display: flex; flex-wrap: wrap; justify-content: center; }
+.fstores a { display: block; padding: 29.18px; border-radius: 36.47px; }
+.fstores img { display: block; width: auto; height: 44px; }
+.fstores a:hover { background: rgba(255,255,255,.08); }
+/* Ссылки по центру одной строкой, как логотип и значки над ними */
+.flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.flinks a { font: var(--t-body); letter-spacing: -.01em; color: var(--dim); text-decoration: none; }
+.flinks a:hover { color: var(--on-dark); }
+
+@media (max-width: 1159px) {
+  .hero-card { min-height: 0; padding: 28px 24px 0; }
+  /* Карточка вытягивается в высоту — текстура растягивается на всю, а не обрывается под телефоном */
+  .hero-card > .scratch { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .intro { width: auto; max-width: 520px; }
+  /* Межстрочный в шкале — 68.47px под 88px; когда кегль ужимается, строка должна ужиматься вместе с ним */
+  h1 { font-size: clamp(48px, calc(8vw * var(--fit, 1)), calc(88px * var(--fit, 1))); line-height: .78; margin-top: -.216em; }
+  .stage { position: relative; inset: auto; height: 356.68px; margin-top: 28px; }
+  .arrow { display: none; }
+  .phone { left: 50%; top: 24px; transform: translateX(-50%); }
+  .bezel { left: 50%; top: calc(24px - 10.22px); transform: translateX(-50%); }
+  .sticker { left: auto; right: calc(50% + 100px); top: auto; bottom: 210px; }
+  .get h2 { font-size: clamp(48px, 6.4vw, 88px); line-height: .78; }
+  .photo { flex-basis: 46%; }
+  /* Карточка выше макетных 431px: фон растягиваем, иначе снизу лучи обрываются ровной полосой */
+  .pr-card { height: auto; background-size: cover; }
+  .pr-text { height: auto; padding-bottom: 8px; }
+  .pr-text h2 { font-size: clamp(48px, 8vw, 88px); line-height: .78; }
+  /* relative, а не static: иначе фон карточки рисуется поверх скриншота */
+  .pr-phone { position: relative; right: auto; top: auto; display: block; width: min(404px, 100%); margin: 16px auto 0; }
+  /* Снизу звезда легла бы на скриншот: когда текст и телефон стоят столбиком, она выглядывает из правого верхнего угла */
+  .pr-star { left: auto; right: -60px; top: -50px; transform: rotate(58.97deg) scale(.6); }
+  .sec-head h2, .how h2, .langs h2 { font-size: clamp(48px, 8vw, 88px); line-height: .78; }
+  .steps p { min-height: 0; }
+  /* Карточки уровней в две колонки: строка заголовка — 50vw − 97px, и на iPad в портрете (820–834px) «Португальские
+     слова» или «Palavras em inglês» в 40px не помещаются. Кегль уменьшается так же, как на телефоне (см. card_fit):
+     --lv-w — ширина самой широкой строки при 32px */
+  .lv-top h3 { font-size: min(40px, (50vw - 99px) * 32 / var(--lv-w, 1)); line-height: .856em; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  .feat-grid li, .feat-grid li:nth-child(-n+3) { min-height: 150px; }
+  /* Карточка выше макетной: текстура растягивается на неё целиком */
+  .feat > .scratch { width: calc(100% + 17px); height: calc(100% + 254px); object-fit: cover; }
+}
+@media (max-width: 759px) {
+  :root { --top-gap: 8px; --top-h: 60px; }
+  .pill { font-size: 30px; line-height: 26px; padding: 4px calc(12px + .07em) 9px 12px; }
+  .logo, .logo img { width: 40px; height: 40px; }
+  .top { padding: 10px; }
+  /* Мобильный макет (кадр «мобильная версия» в Figma): сверху 32, между секциями 60, шапка и первый экран через 20 */
+  .page { padding-top: 32px; gap: 60px; }
+  .page-main > .hero { margin-top: -40px; }
+  .hero-card { padding: 20px 20px 0; }
+  h1 { margin-top: 0; }
+  .intro { gap: 20px; }
+  .hero-cta { display: flex; }
+  .stage { height: 332.68px; margin-top: 46px; }
+  .phone { top: 0; }
+  .bezel { top: -10.22px; }
+  /* «Скачать» во всю ширину и полного размера, как Button / Primary в макете — в первом экране и в практике */
+  .pill.wide { align-self: stretch; justify-content: center; font-size: 42px; line-height: 34px; padding: 4px calc(16px + .07em) 12px 16px; }
+  .sticker { display: none; }
+  /* Значки магазинов по центру: на узком экране между ними остаток ширины, на широком — не больше 40px */
+  .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px clamp(0px, 100% - 340px, 40px); padding: 0; }
+  .get h2 { flex: 1 0 100%; order: -1; }
+  .store { width: 170px; }
+  .qr { display: none; }
+  .base { flex-direction: column; align-items: stretch; }
+  .photo { flex: none; }
+  .ph-box { position: relative; top: 0; height: 380px; --py: .38; }
+  /* В столбик flex-basis 0 схлопнул бы колонку до нуля, и список наехал бы на практику */
+  .base-col { flex: none; min-height: 0; }
+  .more { flex: none; min-height: 51.5px; }
+  .base-head { padding: 20px; gap: 28px; }
+  .practice { padding-block: 0; }
+  .pr-text { padding: 20px 20px 0; gap: 20px; }
+  .pr-phone { width: calc(100% - 40px); margin: 40px auto 0; }
+  /* Звезда на верхнем правом углу карточки: центр в 63.75px от правого края и 20px от верха, размер 117px */
+  .pr-star { left: auto; right: -25.29px; top: -68.88px; transform: rotate(58.97deg) scale(.6567); }
+  #levels { margin-top: 0; }
+  .sec, .how { gap: 24px; }
+  .sec-head p { text-align: left; }
+  .lv-grid, .steps, .feat-grid { grid-template-columns: 1fr; }
+  .lv-grid { gap: 20px; }
+  .lv-top h3, .steps h3 { font-size: 32px; line-height: 28px; }
+  /* Карточки уровней — в две строки, функции — в одну, как в макете. Если самая широкая строка блока (--lv-w, --ft-w,
+     меряет сборка, см. card_fit) не помещается в карточку, кегль всех карточек блока уменьшается вместе с экраном.
+     Строка заголовка — 100vw − 119px и 100vw − 112px; ещё 2px запаса на округление */
+  .lv-top h3 { font-size: min(32px, (100vw - 121px) * 32 / var(--lv-w, 1)); line-height: .875em; }
+  .feat-grid h3 { font-size: min(28px, (100vw - 114px) * 28 / var(--ft-w, 1)); }
+  .steps { padding: 0; }
+  .steps li { gap: 24px; }
+  .feat { padding: 24px 20px 20px; gap: 24px; }
+  .feat-grid li, .feat-grid li:nth-child(-n+3) { min-height: 0; gap: 24px; }
+  .faq-list summary { font-size: 22px; line-height: 26px; }
+  .page > .band, .page-main > .band { padding-block: 56px; gap: 56px; }
+  .band-grey { margin-top: 0; }
+  .page > .band-dark { margin-top: -60px; padding-block: 40px; gap: 40px; }
+  .langs, .langs-body, .fin { gap: 40px; }
+  /* Пилюли языков мельче, по две в ряд; «бразильский португальский» сокращён до «бразильский», полное имя остаётся скринридеру */
+  .langs-list { padding: 0 20px; }
+  .langs-list .pill { font-size: 24px; line-height: 26px; letter-spacing: -2px; padding: 2px 8px 6px 6px; }
+  .lang-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Значки магазинов над логотипом, столбиком */
+  /* Подсветке при наведении нужны поля вокруг значка, иначе скруглённый край режет иконку магазина.
+     Поля 12px съедаются из промежутков и отступов, значки стоят там же, где в макете */
+  .fstores { order: -1; flex-direction: column; align-items: center; gap: 16px; padding: 28px 0; }
+  .fstores a { padding: 12px 20px; border-radius: 25px; }
+  .fstores img { height: 40px; }
+  .flinks { flex-direction: column; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badge, .say, .more, .go, .chip { transition: background-color .15s ease, color .15s ease; }
+  .go img, .faq-list summary::after { transition: transform .2s ease; }
+}
+.more:hover, .go:hover { background-color: #E4E4E4; }
+.w summary:hover { background: rgba(17,17,17,.03); }
+/* Слова изучаемого языка — шрифтами этого языка (см. --display-hl). Селекторы те же, что у правил выше, чтобы
+   перебить их шрифт */
+.hw-word, .widget .w1, .app-word p, .wd, .lv-words b { font-family: var(--display-hl); }
+/* Корейские страницы. Хангыль переносят только между словами: иначе браузер рвёт слово посреди слога — на корейских
+   сайтах это первый признак небрежной вёрстки. Курсива у хангыля нет, браузер наклонил бы его искусственно */
+html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+i:lang(ko), em:lang(ko) { font-style: normal; }
+/* Знаки хангыля занимают всю высоту кегля: при межстрочном 0,78–0,86, как у латиницы в макете, строки заголовков
+   налезают друг на друга */
+html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { line-height: 1.04; }
+/* На компьютере карточка первого экрана растёт вместе с заголовком, а телефон и рамка в ней — фиксированной высоты:
+   при межстрочном 1,04 карточка вырастала на 70px, и под экраном телефона появлялась чёрная полоса. Поэтому шаг строк
+   как у латиницы, а кегль меньше: хангыль занимает почти весь кегль, 66px по высоте знака — как прописные Georgia 88px */
+@media (min-width: 1160px) {
+  html:lang(ko) h1 { font-size: calc(66px * var(--fit, 1)); line-height: calc(68.47px * var(--fit, 1)); }
+}
+/* Корейский основной текст с межстрочным 1,2 слипается; на корейских сайтах обычно 1,4–1,6. Стикер не трогаем:
+   у него фиксированная высота */
+html:lang(ko) p:not(.sticker) { line-height: 1.45; }
+/* В кнопках-пилюлях отступ снизу оставлен под выносные элементы латиницы Georgia; хангыль на нём садится низко и
+   упирается в край. Высота кнопок та же, текст по центру */
+/* В Корее «개인정보 처리방침» в подвале принято выделять, чтобы её было легко найти, — так делают почти все сайты */
+html:lang(ko) footer .privacy { font-weight: 700; }
+html:lang(ko) .pill { line-height: 42px; padding-top: 4px; padding-bottom: 4px; }
+@media (max-width: 759px) {
+  html:lang(ko) .pill { line-height: 30px; padding-top: 4px; padding-bottom: 5px; }
+  html:lang(ko) .pill.wide { line-height: 42px; padding-top: 4px; padding-bottom: 4px; }
+  html:lang(ko) .langs-list .pill { line-height: 26px; padding-top: 4px; padding-bottom: 4px; }
+}
+/* Японские страницы. Переносы только между смысловыми фразами: сборка ставит <wbr> между фразами (BudouX), а
+   keep-all запрещает браузеру рвать текст где-то ещё — иначе он переносит посреди слова («英単|語»). strict — японские
+   правила кинсоку: маленькие ゃ, っ, знак долготы ー и закрывающие скобки не начинают строку. Курсива у японского нет */
+html:lang(ja) { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+i:lang(ja), em:lang(ja) { font-style: normal; }
+/* Знаки занимают весь кегль: межстрочный латиницы (0,78) склеил бы строки. Трекинг латиницы (−0,05em) японским
+   знакам не подходит — вместо него palt: кана становится пропорциональной, как в японских заголовках */
+html:lang(ja) h1, html:lang(ja) h2, html:lang(ja) h3 { line-height: 1.1; letter-spacing: 0; font-feature-settings: "palt"; }
+/* Как у корейских: на компьютере карточка первого экрана не должна стать выше телефона */
+@media (min-width: 1160px) {
+  html:lang(ja) h1 { font-size: calc(66px * var(--fit, 1)); line-height: calc(68.47px * var(--fit, 1)); }
+}
+/* Японский основной текст на межстрочном 1,2 слипается; на японских сайтах обычно 1,6–1,8 */
+html:lang(ja) p:not(.sticker) { line-height: 1.6; }
+/* В кнопках-пилюлях текст по центру: нижний отступ под выносные элементы Georgia японским знакам не нужен */
+html:lang(ja) .pill { line-height: 42px; padding-top: 4px; padding-bottom: 4px; }
+@media (max-width: 759px) {
+  html:lang(ja) .pill { line-height: 30px; padding-top: 4px; padding-bottom: 5px; }
+  html:lang(ja) .pill.wide { line-height: 42px; padding-top: 4px; padding-bottom: 4px; }
+  html:lang(ja) .langs-list .pill { line-height: 26px; padding-top: 4px; padding-bottom: 4px; }
+}
+/* Арабские страницы — справа налево (dir="rtl" у <html> и .page). Строки, колонки и шапка разворачиваются сами;
+   здесь — то, что стоит абсолютными координатами (телефон, стикер, стрелка, скриншот практики, звёзды), и типографика.
+   Координаты зеркальные: right равен прежнему left, поэтому композиция повторяет макет в отражении */
+.page[dir="rtl"] { text-align: right; }
+/* Разрядка рвёт связки арабских букв — у всей страницы ноль (в том числе у латиницы внутри неё). Курсива нет */
+.page[dir="rtl"], .page[dir="rtl"] * { letter-spacing: 0 !important; }
+.page[dir="rtl"] i, .page[dir="rtl"] em { font-style: normal; }
+/* Арабский насх выше латиницы: у надстрочных и подстрочных знаков свои места, при межстрочном 0,78 строки слипаются */
+.page[dir="rtl"] h1, .page[dir="rtl"] h2, .page[dir="rtl"] h3 { line-height: 1.3; }
+/* Кнопка языка в шапке — тоже summary, но она пилюля, как «تنزيل», и должна быть с ней одной высоты */
+.page[dir="rtl"] p:not(.sticker), .page[dir="rtl"] li, .page[dir="rtl"] summary:not(.pill) { line-height: 1.7; }
+/* Слова изучаемого языка внутри арабского текста — слева направо и отдельно от соседних знаков, иначе скобки и запятые
+   встают не туда; строки базы и примеры — по правому краю, как весь текст страницы */
+.page[dir="rtl"] [lang]:not([lang|="ar"]) { direction: ltr; unicode-bidi: isolate; }
+.page[dir="rtl"] :is(.wd, .def, .exs li, .hw-ex li, .app-ex li) { text-align: right; }
+.page[dir="rtl"] [lang="ar"] { text-align: right; }
+.page[dir="rtl"] .widget [lang] { text-align: center; }
+/* Первый экран: на компьютере заголовок меньше и шаг строк плотнее, чтобы карточка не стала выше телефона */
+@media (min-width: 1160px) {
+  .page[dir="rtl"] h1 { font-size: calc(60px * var(--fit, 1)); line-height: calc(70px * var(--fit, 1)); margin-top: -8px; }
+  .page[dir="rtl"] .intro { gap: 24px; }
+}
+.page[dir="rtl"] .hero-card > .scratch { left: auto; right: -11px; transform: none; }
+.page[dir="rtl"] .arrow { left: auto; right: 588.58px; transform: scaleX(-1) rotate(49.17deg) scaleY(-1); }
+.page[dir="rtl"] .phone { left: auto; right: 788.34px; }
+/* Рамка не зеркальная (это iPhone), поэтому её отступ считаем от правого края экрана: 282.55 − 258.2 − 12.32 */
+.page[dir="rtl"] .bezel { left: auto; right: calc(788.34px - 12.03px); }
+.page[dir="rtl"] .sticker { left: auto; right: 472.03px; }
+.page[dir="rtl"] .metal-pill { left: auto; right: 13.46px; transform: rotate(14.32deg); }
+.page[dir="rtl"] .sticker-text { left: auto; right: 23.84px; transform: rotate(14.98deg); }
+.page[dir="rtl"] .pr-card { background-position: left top; }
+.page[dir="rtl"] .pr-phone { right: auto; left: 51px; }
+.page[dir="rtl"] .pr-star { left: auto; right: 432.16px; transform: rotate(-58.97deg); }
+.page[dir="rtl"] .prem { right: auto; left: 25.95px; transform: rotate(-58.97deg); }
+.page[dir="rtl"] .feat > .scratch { left: auto; right: -17px; }
+.page[dir="rtl"] .lang-list { right: auto; left: 0; }
+.page[dir="rtl"] .go.on::after { right: auto; left: 10px; }
+.page[dir="rtl"] .sec-head p { text-align: left; }
+/* Подписи поверх скриншота практики — SVG-текст на месте из макета. Серия «3 أيام على التوالي» читается справа налево,
+   но левым краем у x из макета (end у rtl — левый край); месяц — правым краем у своего x. Шрифт — насх, в Georgia
+   арабского нет */
+.page[dir="rtl"] .pr-streak { direction: rtl; text-anchor: end; font-family: var(--display); }
+.page[dir="rtl"] .pr-month { direction: ltr; }
+/* Меню языков: названия на латинице и кириллице набраны слева направо, но в арабском меню стоят у правого края, как
+   «العربية», а галочка — слева */
+.page[dir="rtl"] .lang-list [lang] { direction: rtl; }
+.page[dir="rtl"] .lang-list [lang]:not([lang|="ar"]) { unicode-bidi: plaintext; }
+/* Стрелка карточки уровня смотрит в сторону чтения */
+.page[dir="rtl"] .lv-top > img { transform: scaleX(-1); }
+/* Внутри телефона — как в арабском приложении: отступы перевода и примеров справа */
+.page[dir="rtl"] .hw-ex { padding: 0 17.81px 0 0; }
+.page[dir="rtl"] .app-tr { padding-left: 0; padding-right: 44px; }
+.page[dir="rtl"] .app-ex { padding-left: 0; padding-right: 24px; }
+@media (max-width: 1159px) {
+  .page[dir="rtl"] .hero-card > .scratch { left: 0; right: auto; }
+  .page[dir="rtl"] .phone, .page[dir="rtl"] .bezel { left: 50%; right: auto; }
+  .page[dir="rtl"] .sticker { right: auto; left: calc(50% + 100px); }
+  .page[dir="rtl"] .pr-phone { left: auto; }
+  .page[dir="rtl"] .pr-star { right: auto; left: -60px; transform: rotate(-58.97deg) scale(.6); }
+}
+@media (max-width: 759px) {
+  .page[dir="rtl"] .pr-star { left: -25.29px; transform: rotate(-58.97deg) scale(.6567); }
+  .page[dir="rtl"] .sec-head p { text-align: right; }
+}
+/* Баннер согласия на cookie: есть только когда в сборке вписан номер счётчика. Тёмная карточка внизу экрана,
+   как подвал; светлая обводка отделяет её от тёмного первого экрана; обе кнопки одного размера — отказаться так же легко, как согласиться */
+.consent { position: fixed; z-index: 100; left: var(--pad-l); right: var(--pad-r); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  max-width: 600px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  padding: 16px 20px; border-radius: 16px; background: var(--ink); color: var(--on-dark-80);
+  font: 15px/1.4 var(--text); box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 8px 32px rgba(0,0,0,.25); }
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 280px; margin: 0; }
+.consent a { color: var(--on-dark); }
+.consent-btns { display: flex; gap: 8px; }
+.consent button { min-width: 112px; padding: 11px 16px; border: 0; border-radius: 10px; font: 600 15px/1.2 var(--text); cursor: pointer; }
+.consent .yes { background: var(--on-dark); color: var(--ink); }
+.consent .no { background: var(--pill-grey); color: var(--on-dark); }
+.consent button:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 2px; }
+/* На телефоне баннер не должен закрывать пол-экрана: текст мельче, кнопки делят строку пополам */
+@media (max-width: 759px) {
+  .consent { gap: 10px; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.35; }
+  .consent p { flex-basis: 100%; }
+  .consent-btns { flex: 1 1 100%; }
+  .consent button { flex: 1; min-width: 0; padding: 10px 12px; font-size: 14px; }
+}
+
+/* Страница поддержки. Всё выше — стили лендинга как есть: шапка, карточка первого экрана, карточки, вопросы,
+   подвал и металл логотипа выглядят так же. Ниже — только то, чего на лендинге нет */
+.sup-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.sup-cta { align-self: flex-start; }
+.contact { position: relative; z-index: 1; width: 420px; max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: var(--r); background: var(--card); color: var(--ink); }
+.contact h2 { margin: 0; font: var(--t-small); letter-spacing: -.01em; color: var(--muted); text-transform: uppercase; }
+.contact .mail { font: var(--t-h4); letter-spacing: -.05em; text-decoration: none; overflow-wrap: anywhere; }
+.contact .mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact p { margin: 0; color: var(--muted); }
+/* «Скопировать» — маленькая серая пилюля того же размера, что пилюли языков в подвале лендинга */
+.contact .copy { align-self: flex-start; margin-top: -4px; border: 0; cursor: pointer; font-size: 24px; line-height: 26px; padding: 2px calc(8px + .07em) 6px 8px; background: var(--panel); color: var(--ink); transition: background-color .15s; }
+.contact .copy:hover { background: #E0E0E0; }
+.contact ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+/* Темы — те же карточки, что уровни на лендинге; стрелка смотрит вниз: карточка ведёт к разделу ниже */
+.topics { list-style: none; margin: 0; }
+.topics .lv-top { height: 100%; box-sizing: border-box; }
+.topics .lv-top img { transform: rotate(90deg); }
+/* Вопросы — серые плашки: на лендинге белые карточки лежат на серой полосе, здесь фон страницы белый */
+.sup-sec .faq-list details { background: var(--panel); }
+.sup-sec .faq-list summary { font: var(--t-h4); }
+/* Страховка для других языков: слишком длинное слово в заголовке переносим, а не обрезаем краем экрана */
+.topics h3, .sup-sec h2, .more-in h2 { overflow-wrap: anywhere; }
+.more-in { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.more-in h2 { margin: 0; font: var(--t-h1); letter-spacing: -.05em; }
+.more-in p { margin: 0; color: var(--muted); }
+/* «Скачать» на компьютере прокручивает к значкам магазинов в подвале */
+#download { scroll-margin-top: 120px; }
+@media (max-width: 1159px) {
+  .sup-card { padding-bottom: 24px; }
+  .more-in h2 { font-size: clamp(48px, 8vw, 88px); line-height: .78; }
+}
+@media (max-width: 759px) {
+  .sup-card { padding-bottom: 20px; gap: 20px; }
+  .sup-cta { align-self: stretch; justify-content: center; }
+  .contact { padding: 20px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add the widget to my iPhone Lock Screen?", "acceptedAnswer": {"@type": "Answer", "text": "Touch and hold the Lock Screen, tap Customize, then choose Lock Screen. Tap Add Widgets below the time, find Word and choose a size. If Word isn’t in the list, open the app first and choose your languages."}}, {"@type": "Question", "name": "How do I add the widget to my iPhone Home Screen?", "acceptedAnswer": {"@type": "Answer", "text": "Touch and hold an empty area of the Home Screen until the apps jiggle. Tap Edit in the top-left corner, then Add Widget (on iOS 17, the + button). Find Word, choose a size and tap Add Widget."}}, {"@type": "Question", "name": "How do I add the widget on Android?", "acceptedAnswer": {"@type": "Answer", "text": "Touch and hold an empty space on your home screen, tap Widgets, find Word and drag the widget onto the screen. Lock screen widgets are available on Pixel phones with Android 16 (December 2025 update) and newer: open Settings → Display → Lock screen and turn on widgets, then swipe from the right edge of the lock screen and add Word. Other phones will get this when their maker ships the update."}}, {"@type": "Question", "name": "Which widgets does Word have?", "acceptedAnswer": {"@type": "Answer", "text": "On iPhone, three sizes for the Lock Screen and three for the Home Screen. On Android, three sizes for the home screen, which also go on the lock screen on Pixel phones with Android 16 and later. Premium adds a separate widget with the sentence of the day."}}, {"@type": "Question", "name": "The widget says “Open Word”. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "That’s how the widget looks until the app is set up. Open Word and choose your native language, learning language and level, and the widget will update on its own. If the message stays, remove the widget and add it again."}}, {"@type": "Question", "name": "When does the word change?", "acceptedAnswer": {"@type": "Answer", "text": "Every day. If you choose several words a day with Premium, they rotate from 6 a.m. to midnight. Your phone decides when widgets refresh, so a new word may show up with a short delay."}}, {"@type": "Question", "name": "How do I change my language or level?", "acceptedAnswer": {"@type": "Answer", "text": "Open settings in Word: your native language, learning language and level are there. Changes show up in the widget right away."}}, {"@type": "Question", "name": "How do I show a translation or a definition in the widget?", "acceptedAnswer": {"@type": "Answer", "text": "In settings, under Widget style, choose Translation into your native language or Definition in your learning language."}}, {"@type": "Question", "name": "Can I learn more than one word a day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Premium: in settings, under Words per day, you can choose up to 10. Under Focus, choose words, phrases, or both."}}, {"@type": "Question", "name": "How do I save a word and review it?", "acceptedAnswer": {"@type": "Answer", "text": "Tap “save” under a word to add it to your dictionary. Saved words come back in practice after 3, 7 and 30 days. The dictionary and practice are part of Premium."}}, {"@type": "Question", "name": "Why can’t I hear the pronunciation?", "acceptedAnswer": {"@type": "Answer", "text": "Check that Sound is on in Word settings and that your phone isn’t muted. Words are read aloud by your phone’s voice; on Android, you may need to download the voice for some languages in text-to-speech settings."}}, {"@type": "Question", "name": "How do I turn off reminders?", "acceptedAnswer": {"@type": "Answer", "text": "Turn off Push notifications in Word settings. Reminders help you keep your practice streak going, but the app works the same without them."}}, {"@type": "Question", "name": "Does Word work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The word list is built into the app, so the widget and word cards work without an internet connection."}}, {"@type": "Question", "name": "What does Premium include?", "acceptedAnswer": {"@type": "Answer", "text": "The free version gives you one word a day. Premium adds up to 10 words a day, phrases and idioms, a sentence of the day with its own widget, a dictionary of saved words, and practice."}}, {"@type": "Question", "name": "How do I restore my purchase on a new phone?", "acceptedAnswer": {"@type": "Answer", "text": "Sign in with the same Apple ID or Google account you used to buy it. Then tap Restore purchases at the bottom of Word settings."}}, {"@type": "Question", "name": "How do I cancel my subscription?", "acceptedAnswer": {"@type": "Answer", "text": "On iPhone: Settings → your name → Subscriptions → Word → Cancel Subscription. On Android: Google Play → profile icon → Payments & subscriptions → Subscriptions → Word → Cancel subscription. Deleting the app doesn’t cancel the subscription. Premium stays on until the end of the period you’ve paid for."}}, {"@type": "Question", "name": "When will I be charged after the free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Right after it ends: the subscription renews automatically. To avoid being charged, cancel in advance: on the App Store, at least 24 hours before the trial ends; on Google Play, before it ends."}}, {"@type": "Question", "name": "How do I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Payments are handled by Apple and Google. On iPhone, request a refund at reportaproblem.apple.com. On Android, use your order history in Google Play, or email us."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Word has no accounts: your settings, saved words and progress are stored on your phone, and we don’t receive them."}}, {"@type": "Question", "name": "How do I delete my data?", "acceptedAnswer": {"@type": "Answer", "text": "App data is stored on your phone and is deleted when you delete the app. To delete analytics and purchase data, email us with your device type and, for a subscription, the order number from your App Store or Google Play receipt."}}, {"@type": "Question", "name": "How do I withdraw consent to analytics?", "acceptedAnswer": {"@type": "Answer", "text": "In Word settings, open Privacy settings. This option appears in the EU, the UK and Switzerland. On iPhone, tracking permission is in Settings → Privacy & Security → Tracking."}}, {"@type": "Question", "name": "Does Word show ads?", "acceptedAnswer": {"@type": "Answer", "text": "No, there are no ads in the app."}}]}</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="logo" href="en-es.html" aria-label="Word, home page"><img src="img/logo.svg" width="50" height="50" alt="Word"></a>
+    <div class="top-actions">
+      <a class="pill pill-dark get-app" href="#download">download</a>
+    </div>
+  </header>
+
+  <main class="page-main" style="display:contents">
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero-card sup-card">
+        <img class="scratch" src="img/scratch.webp" width="1142" height="808" alt="" decoding="async">
+        <div class="intro">
+          <h1 id="h1">how<br>can we<br>help?</h1>
+          <p class="lead">Answers to common questions about the widget, words, subscription and your data. Can’t find yours? Email us and we’ll sort it out.</p>
+          <a class="pill pill-light sup-cta" href="mailto:wrdwidget@gmail.com?subject=Question%20about%20Word">email us</a>
+        </div>
+        <aside class="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">support email</h2>
+          <a class="mail" href="mailto:wrdwidget@gmail.com?subject=Question%20about%20Word">wrdwidget@gmail.com</a>
+          <button class="pill copy" type="button" aria-live="polite" data-copied="copied">copy</button>
+          <p>To help us sort it out faster, please include:</p>
+          <ul>
+            <li>your phone model and iOS or Android version;</li>
+            <li>your native and learning languages and your level in Word;</li>
+            <li>what happened, with a screenshot if you can;</li>
+            <li>for subscription questions, the order number from your App Store or Google Play receipt.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <nav aria-label="topics">
+      <ul class="lv-grid topics">
+        <li><a class="lv-top" href="#widget"><div class="lv-titles"><h3>widget</h3><p>Adding it to your Lock Screen and Home Screen</p></div><img src="img/tri.svg" width="11" height="25" alt=""></a></li>
+        <li><a class="lv-top" href="#words"><div class="lv-titles"><h3>words &amp; settings</h3><p>Language, level, sound and reminders</p></div><img src="img/tri.svg" width="11" height="25" alt=""></a></li>
+        <li><a class="lv-top" href="#premium"><div class="lv-titles"><h3>premium &amp; subscription</h3><p>What’s included, restoring and canceling</p></div><img src="img/tri.svg" width="11" height="25" alt=""></a></li>
+        <li><a class="lv-top" href="#data"><div class="lv-titles"><h3>data &amp; privacy</h3><p>Accounts, deleting data, consent</p></div><img src="img/tri.svg" width="11" height="25" alt=""></a></li>
+      </ul>
+    </nav>
+
+    <section class="sec sup-sec" id="widget" aria-labelledby="widget-title">
+      <div class="sec-head"><h2 id="widget-title">widget</h2></div>
+      <div class="faq-list">
+          <details id="widget-1"><summary>How do I add the widget to my iPhone Lock Screen?</summary><div class="faq-a"><p>Touch and hold the Lock Screen, tap Customize, then choose Lock Screen. Tap Add Widgets below the time, find Word and choose a size. If Word isn’t in the list, open the app first and choose your languages.</p></div></details>
+          <details id="widget-2"><summary>How do I add the widget to my iPhone Home Screen?</summary><div class="faq-a"><p>Touch and hold an empty area of the Home Screen until the apps jiggle. Tap Edit in the top-left corner, then Add Widget (on iOS 17, the + button). Find Word, choose a size and tap Add Widget.</p></div></details>
+          <details id="widget-3"><summary>How do I add the widget on Android?</summary><div class="faq-a"><p>Touch and hold an empty space on your home screen, tap Widgets, find Word and drag the widget onto the screen. Lock screen widgets are available on Pixel phones with Android 16 (December 2025 update) and newer: open Settings → Display → Lock screen and turn on widgets, then swipe from the right edge of the lock screen and add Word. Other phones will get this when their maker ships the update.</p></div></details>
+          <details id="widget-4"><summary>Which widgets does Word have?</summary><div class="faq-a"><p>On iPhone, three sizes for the Lock Screen and three for the Home Screen. On Android, three sizes for the home screen, which also go on the lock screen on Pixel phones with Android 16 and later. Premium adds a separate widget with the sentence of the day.</p></div></details>
+          <details id="widget-5"><summary>The widget says “Open Word”. What should I do?</summary><div class="faq-a"><p>That’s how the widget looks until the app is set up. Open Word and choose your native language, learning language and level, and the widget will update on its own. If the message stays, remove the widget and add it again.</p></div></details>
+          <details id="widget-6"><summary>When does the word change?</summary><div class="faq-a"><p>Every day. If you choose several words a day with Premium, they rotate from 6 a.m. to midnight. Your phone decides when widgets refresh, so a new word may show up with a short delay.</p></div></details>
+      </div>
+    </section>
+
+    <section class="sec sup-sec" id="words" aria-labelledby="words-title">
+      <div class="sec-head"><h2 id="words-title">words &amp; settings</h2></div>
+      <div class="faq-list">
+          <details id="words-1"><summary>How do I change my language or level?</summary><div class="faq-a"><p>Open settings in Word: your native language, learning language and level are there. Changes show up in the widget right away.</p></div></details>
+          <details id="words-2"><summary>How do I show a translation or a definition in the widget?</summary><div class="faq-a"><p>In settings, under Widget style, choose Translation into your native language or Definition in your learning language.</p></div></details>
+          <details id="words-3"><summary>Can I learn more than one word a day?</summary><div class="faq-a"><p>Yes, with Premium: in settings, under Words per day, you can choose up to 10. Under Focus, choose words, phrases, or both.</p></div></details>
+          <details id="words-4"><summary>How do I save a word and review it?</summary><div class="faq-a"><p>Tap “save” under a word to add it to your dictionary. Saved words come back in practice after 3, 7 and 30 days. The dictionary and practice are part of Premium.</p></div></details>
+          <details id="words-5"><summary>Why can’t I hear the pronunciation?</summary><div class="faq-a"><p>Check that Sound is on in Word settings and that your phone isn’t muted. Words are read aloud by your phone’s voice; on Android, you may need to download the voice for some languages in text-to-speech settings.</p></div></details>
+          <details id="words-6"><summary>How do I turn off reminders?</summary><div class="faq-a"><p>Turn off Push notifications in Word settings. Reminders help you keep your practice streak going, but the app works the same without them.</p></div></details>
+          <details id="words-7"><summary>Does Word work offline?</summary><div class="faq-a"><p>Yes. The word list is built into the app, so the widget and word cards work without an internet connection.</p></div></details>
+      </div>
+    </section>
+
+    <section class="sec sup-sec" id="premium" aria-labelledby="premium-title">
+      <div class="sec-head"><h2 id="premium-title">premium &amp; subscription</h2></div>
+      <div class="faq-list">
+          <details id="premium-1"><summary>What does Premium include?</summary><div class="faq-a"><p>The free version gives you one word a day. Premium adds up to 10 words a day, phrases and idioms, a sentence of the day with its own widget, a dictionary of saved words, and practice.</p></div></details>
+          <details id="premium-2"><summary>How do I restore my purchase on a new phone?</summary><div class="faq-a"><p>Sign in with the same Apple ID or Google account you used to buy it. Then tap Restore purchases at the bottom of Word settings.</p></div></details>
+          <details id="premium-3"><summary>How do I cancel my subscription?</summary><div class="faq-a"><p>On iPhone: Settings → your name → Subscriptions → Word → Cancel Subscription. On Android: Google Play → profile icon → Payments &amp; subscriptions → Subscriptions → Word → Cancel subscription. Deleting the app doesn’t cancel the subscription. Premium stays on until the end of the period you’ve paid for.</p></div></details>
+          <details id="premium-4"><summary>When will I be charged after the free trial?</summary><div class="faq-a"><p>Right after it ends: the subscription renews automatically. To avoid being charged, cancel in advance: on the App Store, at least 24 hours before the trial ends; on Google Play, before it ends.</p></div></details>
+          <details id="premium-5"><summary>How do I get a refund?</summary><div class="faq-a"><p>Payments are handled by Apple and Google. On iPhone, request a refund at reportaproblem.apple.com. On Android, use your order history in Google Play, or email us.</p></div></details>
+      </div>
+    </section>
+
+    <section class="sec sup-sec" id="data" aria-labelledby="data-title">
+      <div class="sec-head"><h2 id="data-title">data &amp; privacy</h2></div>
+      <div class="faq-list">
+          <details id="data-1"><summary>Do I need an account?</summary><div class="faq-a"><p>No. Word has no accounts: your settings, saved words and progress are stored on your phone, and we don’t receive them.</p></div></details>
+          <details id="data-2"><summary>How do I delete my data?</summary><div class="faq-a"><p>App data is stored on your phone and is deleted when you delete the app. To delete analytics and purchase data, email us with your device type and, for a subscription, the order number from your App Store or Google Play receipt.</p></div></details>
+          <details id="data-3"><summary>How do I withdraw consent to analytics?</summary><div class="faq-a"><p>In Word settings, open Privacy settings. This option appears in the EU, the UK and Switzerland. On iPhone, tracking permission is in Settings → Privacy &amp; Security → Tracking.</p></div></details>
+          <details id="data-4"><summary>Does Word show ads?</summary><div class="faq-a"><p>No, there are no ads in the app.</p></div></details>
+      </div>
+    </section>
+
+    <section class="band band-grey" aria-labelledby="more-title">
+      <div class="more-in">
+        <h2 id="more-title">can’t find<br>an answer?</h2>
+        <p>Email us and we’ll figure it out together.</p>
+        <a class="pill pill-dark" href="mailto:wrdwidget@gmail.com?subject=Question%20about%20Word">email us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band band-dark">
+    <div class="fin">
+      <div class="chrome" role="img" aria-label="Word"><canvas class="metal" data-metal="logo"></canvas><img class="metal-fallback" src="img/w-chrome.svg" width="420" height="280" alt=""></div>
+      <div class="fstores" id="download">
+        <a href="https://apps.apple.com/app/id6760948982"><img src="img/appstore-badge-en.svg" width="132" height="44" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.nastyam05.wrdapp"><img src="img/googleplay-badge-en.png" width="148" height="44" alt="Get it on Google Play"></a>
+      </div>
+      <nav class="flinks" aria-label="Legal and support">
+        <a href="https://wordwidgetapp.com/privacy-policy.html" class="privacy">Privacy Policy</a>
+        <a href="https://wordwidgetapp.com/terms-of-use.html">Terms of Use</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </div>
+    <img class="scratch" src="img/scratch.webp" width="1501" height="1059" alt="" loading="lazy">
+  </footer>
+</div>
+
+<script>
+(() => {
+  // «Скачать» на телефоне ведёт сразу в нужный магазин, как на лендинге. На компьютере страница плавно прокручивается
+  // к значкам магазинов в подвале: уводить человека со страницы поддержки на лендинг незачем
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const store = isIOS ? 'https://apps.apple.com/app/id6760948982' : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=com.nastyam05.wrdapp' : null;
+  for (const a of document.querySelectorAll('.get-app')) {
+    if (store) { a.href = store; continue; }
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('download').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    });
+  }
+  // У каждого ответа свой адрес (#widget-1): ссылку на него можно дать в письме, и ответ откроется сразу развёрнутым
+  const openFromHash = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  // Адрес почты — в буфер обмена. Старые браузеры без Clipboard API копируют через скрытое поле
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText('wrdwidget@gmail.com');
+      return true;
+    } catch {
+      const t = Object.assign(document.createElement('textarea'), { value: 'wrdwidget@gmail.com', readOnly: true });
+      t.style.cssText = 'position: fixed; opacity: 0';
+      document.body.append(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      return ok;
+    }
+  };
+  // Подпись кнопки на 2 секунды сменяется на «скопировано» и возвращается
+  const flash = (el, label) => {
+    el.dataset.label ??= el.textContent;
+    el.textContent = label;
+    clearTimeout(el.timer);
+    el.timer = setTimeout(() => { el.textContent = el.dataset.label; }, 2000);
+  };
+  const copy = document.querySelector('.copy');
+  copy.addEventListener('click', async () => { if (await copyAddress()) flash(copy, copy.dataset.copied); });
+  // «email us» и сам адрес на компьютере: если почтовая программа не настроена, ссылка на почту ничего не открывает,
+  // поэтому заодно копируем адрес и пишем об этом на кнопке. На телефоне письмо открывается всегда — там не трогаем
+  if (!store) for (const a of document.querySelectorAll('a[href^="mailto:"]')) {
+    a.addEventListener('click', async () => {
+      if (!(await copyAddress())) return;
+      if (a.classList.contains('pill')) flash(a, 'address copied');
+      else flash(copy, copy.dataset.copied);
+    });
+  }
+})();
+
+// Металл стикера, звезды и логотипа — порт эффекта Figma «Chromatic metal», тот же шейдер, что у звезды в промо приложения
+// (ios/Wrd/Features/Promo/MetalStarView.swift). Блик — сдвиг хромовой рампы по неподвижному рельефу: за 6 секунд
+// рампа уходит на 0.16 и плавно возвращается, так что первый и последний кадры совпадают с макетом.
+(() => {
+  const W = [1, 1, 1];
+  const STOPS = [0, .2211538, .3269231, .4423077, .55, .7, .8028846];
+  // Параметры эффекта из макета: Depth, Scale, Stretch, Roughness, Offset, Angle; Repeats 2 у всех одинаковый
+  const CFG = {
+    star: { mask: 'img/metal-star-mask.png', height: 1.7, scale: 2, stretch: 2.51, rough: .2, offset: -.79, angle: -180,
+            colors: [W, W, [.278, .302, .329], [.247, .247, .251], W, [.247, .247, .251], W] },
+    pill: { mask: 'img/metal-pill-mask.png', height: 1.4, scale: 2, stretch: 1.88, rough: .2, offset: -.63, angle: -180,
+            colors: [W, W, [.6864, .6942, .7030], [.1989, .1989, .1989], W, [.3715, .3715, .3895], W] },
+    logo: { mask: 'img/metal-logo-mask.png', height: 1.7, scale: 2, stretch: 2.51, rough: .24, offset: -.79, angle: -47,
+            colors: [W, W, [.4309, .4571, .4867], [.2465, .2465, .2465], W, [.247, .247, .251], W] },
+  };
+  const PERIOD = 6000, AMP = .16;
+  const VS = `#version 300 es
+out vec2 vUv;
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vUv = vec2(p.x, 1.0 - p.y);
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+  const FS = `#version 300 es
+precision highp float;
+uniform sampler2D uMask;
+uniform float uOffset, uHeight, uScale, uStretch, uRough, uAngle;
+uniform vec3 uColor[7];
+uniform float uStop[7];
+in vec2 vUv;
+out vec4 outColor;
+const float kTile = 8.0;
+const float kRepeats = 2.0;
+vec3 ramp(float t) {
+  if (t <= uStop[0]) return uColor[0];
+  for (int i = 0; i < 6; i++) {
+    if (t <= uStop[i + 1]) return mix(uColor[i], uColor[i + 1], (t - uStop[i]) / max(uStop[i + 1] - uStop[i], 1e-5));
+  }
+  return uColor[6];
+}
+vec3 rampAA(float raw, float offset, float fp) {
+  float w = fract(raw + offset);
+  float blend = clamp(min(w, 1.0 - w) / (max(fp, 1e-5) * 1.5), 0.0, 1.0);
+  float other = w > 0.5 ? w - 1.0 : w + 1.0;
+  return mix(ramp(clamp(other, 0.0, 1.0)), ramp(w), blend);
+}
+float hash3(vec3 p) {
+  vec3 q = fract(p * vec3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yxz + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float wrapT(float v, float t) { return v - floor(v / t) * t; }
+float noise3(vec3 p, float t) {
+  vec3 c = floor(p), f = fract(p), s = f * f * (3.0 - 2.0 * f);
+  float x0 = wrapT(c.x, t), x1 = wrapT(c.x + 1.0, t), z0 = wrapT(c.z, t), z1 = wrapT(c.z + 1.0, t);
+  float y0 = c.y, y1 = c.y + 1.0;
+  return mix(
+    mix(mix(hash3(vec3(x0, y0, z0)), hash3(vec3(x1, y0, z0)), s.x), mix(hash3(vec3(x0, y1, z0)), hash3(vec3(x1, y1, z0)), s.x), s.y),
+    mix(mix(hash3(vec3(x0, y0, z1)), hash3(vec3(x1, y0, z1)), s.x), mix(hash3(vec3(x0, y1, z1)), hash3(vec3(x1, y1, z1)), s.x), s.y),
+    s.z);
+}
+void main() {
+  vec2 c = vUv - 0.5;
+  float ca = cos(uAngle), sa = sin(uAngle);
+  vec2 r = vec2(c.x * ca - c.y * sa, c.x * sa + c.y * ca) + 0.5;
+  float edge = texture(uMask, vUv).r;
+  vec3 p = vec3(r.x / uScale, r.y / uScale / uStretch, 0.37);
+  float eps = 0.005 / uScale;
+  float v = noise3(p, kTile);
+  float dx = noise3(p + vec3(eps, 0.0, 0.0), kTile) - noise3(p - vec3(eps, 0.0, 0.0), kTile);
+  float dy = noise3(p + vec3(0.0, eps, 0.0), kTile) - noise3(p - vec3(0.0, eps, 0.0), kTile);
+  float h = mix(0.5, v * edge, uHeight) + (dx + dy) * 0.5 * uHeight * 0.3;
+  float grain = noise3(vec3(r, 0.37) * 1000.0, kTile * 1000.0);
+  h = clamp(h + (grain * 2.0 - 1.0) * uRough * 0.05 * edge, 0.0, 1.0);
+  float rp = h * kRepeats;
+  float fp = fwidth(rp);
+  vec3 col = vec3(0.0);
+  for (int i = 0; i < 4; i++) {
+    col += rampAA(rp + ((float(i) + 0.5) / 4.0 - 0.5) * fp, uOffset, fp);
+  }
+  col *= 0.25;
+  float a = smoothstep(0.45, 0.55, edge);
+  outColor = vec4(col * a, a);
+}`;
+
+  // ?metal=still замораживает кадр из макета, как -wrdPromoMetal still в приложении: для сверки с Figma
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]metal=still\b/.test(location.search);
+  const items = [];
+  let failed = false;
+
+  function make(canvas) {
+    const cfg = CFG[canvas.dataset.metal];
+    const gl = cfg && canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+    if (!gl) return null;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    gl.useProgram(prog);
+    const u = n => gl.getUniformLocation(prog, n);
+    gl.uniform1f(u('uHeight'), cfg.height);
+    gl.uniform1f(u('uScale'), cfg.scale);
+    gl.uniform1f(u('uStretch'), cfg.stretch);
+    gl.uniform1f(u('uRough'), cfg.rough);
+    gl.uniform1f(u('uAngle'), cfg.angle * Math.PI / 180);
+    gl.uniform3fv(u('uColor'), cfg.colors.flat());
+    gl.uniform1fv(u('uStop'), STOPS);
+    gl.uniform1i(u('uMask'), 0);
+    gl.bindVertexArray(gl.createVertexArray());
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const it = { gl, canvas, cfg, uOffset: u('uOffset'), ready: false, visible: true };
+    // Маска — данные, а не цвет: без перевода цветовых пространств, байт в байт, иначе контур съедет
+    const img = new Image();
+    img.src = cfg.mask;
+    img.decode().then(() => {
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      it.ready = true;
+      draw(it, 0);
+    }, () => fail());
+    return it;
+  }
+
+  function draw(it, glint) {
+    const { gl, canvas } = it;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(it.uOffset, it.cfg.offset + glint);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function fail() {
+    if (failed) return;
+    failed = true;
+    document.documentElement.classList.add('no-metal');
+  }
+
+  for (const c of document.querySelectorAll('canvas.metal')) {
+    const it = make(c);
+    if (!it) { fail(); break; }
+    items.push(it);
+    c.addEventListener('webglcontextlost', fail);
+  }
+  if (failed || !items.length) return;
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) { const it = items.find(i => i.canvas === e.target); if (it) it.visible = e.isIntersecting; } });
+    items.forEach(it => { it.visible = false; io.observe(it.canvas); });
+  }
+  // «Уменьшение движения»: остаётся неподвижный кадр из макета, его перерисовываем только при смене размера
+  if (still) { addEventListener('resize', () => items.forEach(it => it.ready && draw(it, 0))); return; }
+  // Блик качается около кадра из макета, а не проходит рампу по кругу: на полном круге тёмные полосы рампы
+  // ложатся на всю плоскость звезды и она выглядит серой. Размах 0.16 рампы держит хром светлым
+  const frame = t => {
+    const glint = AMP * (Math.cos(2 * Math.PI * t / PERIOD) - 1) / 2;
+    for (const it of items) if (it.ready && it.visible) draw(it, glint);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
